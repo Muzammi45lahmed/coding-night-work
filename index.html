@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+
+    <header id="main-header" class="hidden">
+        <div class="brand-logo">Social<span>media</span></div>
+        <div class="header-controls">
+            <span id="welcome-msg"></span>
+            <button id="theme-toggle" class="btn btn-icon" title="Toggle Theme">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <button id="logout-btn" class="btn btn-outline btn-sm" style="border-radius: 50px;">Logout</button>
+        </div>
+    </header>
+
+    <section id="auth-section" class="container">
+        <div id="login-form-box" class="card auth-box">
+            <h2>Welcome back.</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" class="form-input" placeholder="Email address" required>
+                <input type="password" id="login-pass" class="form-input" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 12px; padding: 14px;">Log In -> </button>
+            </form>
+            <p class="auth-toggle" onclick="toggleAuthMode('signup')">Don't have an account? <span>Sign up</span></p>
+        </div>
+
+        <div id="signup-form-box" class="card auth-box hidden">
+            <h2>Join today.</h2>
+            <form id="signup-form">
+                <input type="text" id="signup-name" class="form-input" placeholder="Full Name" required>
+                <input type="email" id="signup-email" class="form-input" placeholder="Email address" required>
+                <input type="password" id="signup-pass" class="form-input" placeholder="Password (min 6 chars)" required minlength="6">
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 12px; padding: 14px;">Create Account</button>
+            </form>
+            <p class="auth-toggle" onclick="toggleAuthMode('login')">Already have an account? <span>Log In</span></p>
+        </div>
+    </section>
+
+
+    <main id="app-section" class="container hidden">
+        
+        <div class="card create-post-card">
+            <textarea id="create-post-textarea" class="form-input" placeholder="What's on your mind?"></textarea>
+            <div class="create-post-footer">
+                 <input type="url" id="create-post-image" class="form-input" placeholder="🔗 Image URL (optional)">
+                <button id="post-btn" class="btn btn-primary">Post</button>
+            </div>
+        </div>
+
+        <div class="feed-controls">
+            <div class="search-wrapper">
+                <span class="search-icon-span">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+                <input type="text" id="search-bar" class="form-input" placeholder="Search posts...">
+            </div>
+            <select id="sort-select" class="form-input">
+                <option value="latest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="most-liked">Popular</option>
+            </select>
+        </div>
+
+        <div id="posts-feed">
+            </div>
+    </main>
+
+    <div id="toast-container"></div>
+
+    
+<script src="aap.js"></script>
+</body>
+</html>
